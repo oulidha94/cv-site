@@ -1838,22 +1838,16 @@
     {
       "nom": "Zeyneb Attya",
       "titre": "Consultante RH Senior, ancienne présidente de l'Arforghe, directrice de HR Expo, ancienne directrice de la formation à la SITEP",
-      "tel": "+216 98 313 818",
-      "email": "attyazeyneb@gmail.com",
       "note": "Collaboration à l'Arforghe en tant que consultant et formateur RH."
     },
     {
       "nom": "Samy Aloulou",
       "titre": "Business Development Manager Senior, Stimulus RH Paris (France)",
-      "tel": "+216 28 663 340",
-      "email": "samy@stimulusrh.com",
       "note": "Collaboration lors de la mise en place d'un ERP RH à QNB Tunisia, et dans la commercialisation en Tunisie d'une solution RH et d'une solution de recrutement prédictif."
     },
     {
       "nom": "Ahmed Ben Hamouda",
       "titre": "Consultant et formateur Senior RH, enseignant-chercheur universitaire, ancien Directeur de la coopération canadienne en Tunisie, ancien Directeur de l'ISG Tunis",
-      "tel": "+216 98 329 615",
-      "email": "abh@planet.tn",
       "note": "Collaboration dans le cadre de nombreuses missions de conseil et de formation en Tunisie et à l'étranger."
     }
   ]
@@ -1919,7 +1913,6 @@ function render() {
     <div class="ref-block">
       <div class="ref-name">${r.nom}</div>
       <div class="ref-titre">${r.titre}</div>
-      <div class="ref-contact">${r.tel} · <a href="mailto:${r.email}">${r.email}</a></div>
       <div class="ref-note">${r.note}</div>
     </div>
   `).join('');
@@ -1986,7 +1979,7 @@ function render() {
     <h2 class="section-lg" id="certifications">Certifications &amp; certificats</h2>
     ${certifHtml}
 
-    <h2 class="section-lg" id="references">Références</h2>
+    <h2 class="section-lg" id="references">Références <span class="count">Coordonnées communiquées sur demande</span></h2>
     ${refHtml}
 
     <div class="footer">
