@@ -27,7 +27,7 @@
   "identite": {
     "nom": "Sami Ben Mansour",
     "titre": "Missions détaillées",
-    "accroche": "Ce document recense l'ensemble de mes missions de conseil et de formation depuis 2015, ainsi que mes postes précédents. Utilisez les filtres pour cibler un type de mission, un pays ou un secteur.",
+    "accroche": "Ce document recense l'ensemble de mes missions de conseil, formations et conférences depuis 2015, ainsi que mes postes précédents. Utilisez les filtres pour cibler un type de mission, un pays ou un secteur.",
     "contact": {
       "whatsapp": "+216 55 24 47 44",
       "email": "samibm@etik.com",
@@ -509,17 +509,6 @@
       "contexte": null
     },
     {
-      "periode": "Octobre 2026",
-      "client": "Arforghe",
-      "pays": [
-        "Tunisie"
-      ],
-      "secteur": "Association & RH",
-      "type": "formation",
-      "description": "Intervention « Gouvernance de l'IA en RH : repères conceptuels et état des pratiques », à l'occasion du colloque « IA et RH : vers une nouvelle gouvernance du travail », organisé avec la KAS.",
-      "contexte": null
-    },
-    {
       "periode": "Septembre 2026",
       "client": "JET (Junior Entreprises Tunisie)",
       "pays": [
@@ -644,17 +633,6 @@
     },
     {
       "periode": "Mai 2026",
-      "client": "Espima Business School",
-      "pays": [
-        "Tunisie"
-      ],
-      "secteur": "Éducation & Formation",
-      "type": "formation",
-      "description": "Intervention « Intégrer l'IA dans une institution universitaire : de quoi parle-t-on vraiment ? » à l'occasion de la journée EBS AI Day.",
-      "contexte": null
-    },
-    {
-      "periode": "Mai 2026",
       "client": "CIPI Actia",
       "pays": [
         "Tunisie"
@@ -695,17 +673,6 @@
       "secteur": "Banque & Assurance",
       "type": "formation",
       "description": "Formation « L'IA générative pour une fonction RH augmentée » pour des cadres supérieurs dans la banque, le retail, l'IT et l'énergie.",
-      "contexte": null
-    },
-    {
-      "periode": "Avril 2026",
-      "client": "JCI Le Bardo",
-      "pays": [
-        "Tunisie"
-      ],
-      "secteur": "Association & RH",
-      "type": "formation",
-      "description": "Intervention « Capital humain et entreprenariat à l'ère de l'IA ».",
       "contexte": null
     },
     {
@@ -969,7 +936,7 @@
       ],
       "secteur": "Banque & Assurance",
       "type": "formation",
-      "description": "Animation de l'atelier « Réinventer les pratiques RH grâce à l'IA » et modération du panel « RH & Investissement à l'ère de l'IA ».",
+      "description": "Animation de l'atelier « Réinventer les pratiques RH grâce à l'IA ».",
       "contexte": null
     },
     {
@@ -1527,6 +1494,52 @@
       "contexte": null
     }
   ],
+  "conferences": [
+    {
+      "periode": "Octobre 2026",
+      "client": "Arforghe",
+      "pays": [
+        "Tunisie"
+      ],
+      "secteur": "Association & RH",
+      "type": "conférence",
+      "description": "Intervention « Gouvernance de l'IA en RH : repères conceptuels et état des pratiques », à l'occasion du colloque « IA et RH : vers une nouvelle gouvernance du travail », organisé avec la KAS.",
+      "contexte": null
+    },
+    {
+      "periode": "Mai 2026",
+      "client": "Espima Business School",
+      "pays": [
+        "Tunisie"
+      ],
+      "secteur": "Éducation & Formation",
+      "type": "conférence",
+      "description": "Intervention « Intégrer l'IA dans une institution universitaire : de quoi parle-t-on vraiment ? » à l'occasion de la journée EBS AI Day.",
+      "contexte": null
+    },
+    {
+      "periode": "Avril 2026",
+      "client": "JCI Le Bardo",
+      "pays": [
+        "Tunisie"
+      ],
+      "secteur": "Association & RH",
+      "type": "conférence",
+      "description": "Intervention « Capital humain et entreprenariat à l'ère de l'IA ».",
+      "contexte": null
+    },
+    {
+      "periode": "Mai 2025",
+      "client": "Caisse des dépôts et des consignations (CDC)",
+      "pays": [
+        "Tunisie"
+      ],
+      "secteur": "Banque & Assurance",
+      "type": "conférence",
+      "description": "Modération du panel « RH & Investissement à l'ère de l'IA ».",
+      "contexte": null
+    }
+  ],
   "independant": [
     {
       "periode": "Mai 2012 - mai 2013",
@@ -1852,7 +1865,7 @@ function render() {
   const d = JSON.parse(document.getElementById('missions-data').textContent);
   const app = document.getElementById('app');
 
-  const allItems = [...d.conseil, ...d.formation, ...d.independant];
+  const allItems = [...d.conseil, ...d.formation, ...d.conferences, ...d.independant];
   const paysSet = new Set();
   allItems.forEach(m => m.pays.forEach(p => paysSet.add(p)));
   const secteurSet = new Set(allItems.map(m => m.secteur));
@@ -1861,7 +1874,7 @@ function render() {
   const secteurOptions = [...secteurSet].sort().map(s => `<option value="${s}">${s}</option>`).join('');
 
   function missionItem(m) {
-    const badgeType = m.type === 'conseil' ? 'type-conseil' : 'type-formation';
+    const badgeType = m.type === 'conseil' ? 'type-conseil' : m.type === 'conférence' ? 'type-conference' : 'type-formation';
     return `
     <div class="mission-item" data-type="${m.type}" data-pays="${m.pays.join('|')}" data-secteur="${m.secteur}">
       <div class="mission-meta">
@@ -1882,6 +1895,7 @@ function render() {
 
   const conseilHtml = d.conseil.map(missionItem).join('');
   const formationHtml = d.formation.map(missionItem).join('');
+  const conferencesHtml = d.conferences.map(missionItem).join('');
   const independantHtml = d.independant.map(missionItem).join('');
 
   const postesHtml = d.postes.map(p => `
@@ -1930,6 +1944,7 @@ function render() {
       <a href="#postes">Postes précédents</a>
       <a href="#conseil">Missions de conseil (${d.conseil.length})</a>
       <a href="#formation">Missions de formation (${d.formation.length})</a>
+      <a href="#conferences">Conférences et interventions (${d.conferences.length})</a>
       <a href="#independant">Consultant indépendant (${d.independant.length})</a>
       <a href="#certifications">Certifications</a>
       <a href="#references">Références</a>
@@ -1940,6 +1955,7 @@ function render() {
         <option value="">Tous les types</option>
         <option value="conseil">Conseil</option>
         <option value="formation">Formation</option>
+        <option value="conférence">Conférence</option>
       </select>
       <select id="f-pays">
         <option value="">Tous les pays</option>
@@ -1960,6 +1976,9 @@ function render() {
 
     <h2 class="section-lg" id="formation">Missions de formation <span class="count">${d.formation.length} missions, depuis 2015</span></h2>
     <div id="list-formation">${formationHtml}</div>
+
+    <h2 class="section-lg" id="conferences">Conférences et interventions <span class="count">${d.conferences.length} interventions, depuis 2025</span></h2>
+    <div id="list-conferences">${conferencesHtml}</div>
 
     <h2 class="section-lg" id="independant">Consultant indépendant <span class="count">${d.independant.length} missions, 1999-2015</span></h2>
     <div id="list-independant">${independantHtml}</div>
