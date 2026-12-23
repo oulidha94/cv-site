@@ -313,7 +313,9 @@ h2.section:first-of-type { margin-top: 0; }
   .doc-switch, .print-btn { display: none !important; }
   body, .page { background: white !important; }
   .page { padding: 0 !important; max-width: none; }
-  @page { size: A4; margin: 16mm 18mm; }
+  @page { size: A4; margin: 13mm 17mm; }
+  .footer { margin-top: 14px !important; padding-top: 10px !important; }
+  h2.section, h2.section-lg { break-after: avoid; }
   .exp-item, .grid-2 > div { break-inside: avoid; }
 }
 
